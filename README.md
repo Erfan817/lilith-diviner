@@ -1,169 +1,70 @@
-# 占卜师莉莉丝 · Lilith Diviner
+# Lilith · 莉莉丝
 
-![Lilith Diviner：复古暗黑 OVA 赛璐珞画风的中文占卜 Agent](assets/lilith-diviner.png)
+**Your Personal Mystic · 你的 AI 私人占卜师**
 
-> 一个隐私优先、可核验计算的中文占卜文化 AI 助手。
->
-> 莉莉丝以 Agent Skill 形式安装到支持技能的 AI 宿主中，在本地计算塔罗、八字和基础占星，并对紫微斗数、奇门遁甲的可信外部盘提供有来源的解释。它不声称预测命运，也不替代医疗、法律、投资或其他现实决策。
+![莉莉丝的早期角色概念图：月窗下，莉莉丝在烛光照亮的桌前举起一张牌](assets/lilith-diviner.png)
 
-## 产品定位与分类
+> 「上次你说，想先把作品给三个人看。后来呢？」
 
-**Lilith Diviner · 占卜师莉莉丝**是一款面向文化学习、娱乐与自我反思的 AI 助手，需要在能读取技能文件并执行 Python 的 AI 宿主中使用。
+我们希望，第一次来找莉莉丝时，你可以带着一个还没想清楚的问题，抽三张牌，听听不同的解释。下一次来，你可以从自己愿意留下的那一页继续聊。你也可以告诉她：「上次你理解错了。」
 
-| 分类维度 | 定位 |
-|---|---|
-| 产品类别 | 中文占卜文化 AI 助手 |
-| 应用领域 | 娱乐与生活方式：占卜文化、自我反思 |
-| 技术形态 | Agent Skill（可安装的智能体技能） |
-| 内容类别 | 塔罗、八字、星座占星，以及紫微斗数与奇门遁甲外部盘解读 |
+**目前可以使用的是 [Lilith Diviner](SKILL.md)，一个中文 Agent Skill。** 上面的对白是未来产品的设计示例，封面是概念图。沉浸式占星室、跨会话记忆和独立客户端仍在规划中，尚无在线演示或安装包。
 
-## 为什么是 Lilith
+[安装现有 Skill](docs/skill-guide.md) · [阅读产品设计](docs/product-design.md) · [查看示例输出](examples/README.md) · [参与讨论](https://github.com/Erfan817/lilith-diviner/issues)
 
-很多占卜 Agent 会直接给出听起来确定的结论，却不说明输入、口径和未知。Lilith 把这几件事放在回答前面：
+## 为什么从塔罗开始
 
-- **真实计算**：塔罗抽牌、八字历法和基础星盘由本地脚本完成，模型不手算关键结果。
-- **明确边界**：未知出生时间保留范围；紫微和奇门没有本地排盘时，不伪造盘面。
-- **可追溯**：参考资料、计算口径、来源状态和验证记录都保存在仓库中。
-- **隐私优先**：计算默认离线，不自动上传生日；导出分享报告时默认隐藏原问题和出生资料。
-- **适合反思**：回答关注象征、传统和现实行动，不把牌面或星盘包装成必然预言。
+「我该不该继续做这个项目？」往往比「介绍一下你自己」更容易开口。塔罗给了双方一个可以共同观察、质疑和重新解释的对象。牌由程序抽取，解释可以被推翻，决定留给提问的人。
 
-## 能做什么
+我们正在规划一位有固定性格、能使用工具、也知道何时该收起牌的私人占卜师。第一版想验证三件事：
 
-| 模块 | 当前能力 | 边界 |
-|---|---|---|
-| 塔罗 | 78 张牌、六种牌阵、均匀无放回抽牌、正逆位、可复现实验 seed | 不自动生成原版牌图，不把牌面当作事实证据 |
-| 八字 | 四柱、交节、日界、时区/DST、起运、大运、流年、未知时刻候选 | 使用 lunar-python，不是官方万年历认证；仅时辰不能推出精确起运 |
-| 西方占星 | 热带黄道十天体、四轴、主要相位、整宫/等宫、未知生时当日范围 | 不计算 Placidus、恒星黄道、交点/凯龙、组合盘、次限和返照 |
-| 紫微斗数 | 阅读可信外部命盘，解释宫位、主星、四化与流派设置 | 当前没有本地自动排盘 |
-| 奇门遁甲 | 阅读可信外部盘，按流派和盘面解释 | 当前没有本地自动起局 |
-| 本地报告 | 塔罗和基础星盘自包含 HTML/SVG 报告 | 八字和未知生时范围报告暂不支持 |
+- **一桌牌**：洗好后整副牌的顺序就固定下来。你点中哪一张，翻开的就是哪一张，模型不能为了故事好听而换牌。
+- **一本手稿**：只记下你确认过的内容。下次谈起同一件事时，可以翻回原页，看到当时的想法和后来发生的事。
+- **一间占星室**：当莉莉丝真的在查资料、翻记录时，你能看见她在做什么。即使不相信占卜，也能享受这段交流和卡牌本身的美感。
 
-## 先看一个例子
+首个原型建议先验证桌面横屏的 Web 体验，再决定是否打包 Windows 客户端。手机端、实时语音和完整原创动态牌组不在首轮交付范围。详见[产品设计与原型验收标准](docs/product-design.md)。
 
-安装完成后，可以直接对宿主说：
+## 现在就试试
+
+已安装 [Skill](docs/skill-guide.md) 后，可在支持读取技能文件、执行 Python 的 AI 宿主中直接说：
 
 ```text
 召唤莉莉丝
-抽三张塔罗，聊聊我和团队的分工。
-帮我看太阳、月亮和上升的区别。
-我只知道出生日期，不知道具体时间，能看八字吗？
+抽三张牌，聊聊我该继续打磨作品，还是先给朋友看。
+我不认同第二张牌的解释。能换个角度，不重新抽吗？
 ```
 
-只说“召唤莉莉丝”时，她会先自我介绍，说明能做什么以及各方向需要的资料。塔罗只需问题，知识讲解不需要个人信息；八字和星盘按需询问出生资料，紫微与奇门需提供外部盘。已经带有具体问题时，她会直接接着处理，不重复完整介绍。
-
-不知道出生时间时，Lilith 会保留不确定性并追问必要资料，不会擅自把午夜或“天刚亮”当成确定钟点。
-
-## 安装
-
-技能目录必须叫 lilith-diviner。只选择自己使用的宿主路径，不要同时安装多份。
-
-需要 Python 3.10 或更新版本，Python 3.14.5 也满足版本要求；命令不必叫 `python3`。已有技能 `.venv` 时优先使用其中的解释器，不必重新创建。下面的安装示例适用于首次安装。
-
-### 找到可用的 Python
-
-先实际运行探测，确认退出成功并输出解释器路径与版本：
-
-```text
-python -c "import json,sys; print(json.dumps({'executable': sys.executable, 'version': list(sys.version_info[:3])}))"
-```
-
-Windows 可依次检查 `python`、`py -3`、`python3`；Linux/macOS 可检查 `python3`、`python`。一个命令失败或无输出时继续检查其他候选。Windows 的 `python3` 可能只是应用商店占位程序：用 `Get-Command python,py,python3 -ErrorAction SilentlyContinue` 查路径，优先跳过指向 `Microsoft/WindowsApps` 的别名。多版本可用 Windows `py --list-paths`（旧版 `py -0p`）或 POSIX 命令发现工具查看已安装的 `python3.x`。
-
-把下面创建环境的命令替换为已验证的启动方式，例如 `python -m venv .venv` 或 `python3.14 -m venv .venv`；带空格的绝对路径在 PowerShell 中用 `& "路径"` 调用。创建后统一使用 `.venv` 中的解释器。doctor 报依赖缺失时，只需按提示补齐技能环境，不代表 Python 不可用。
-
-### Linux / macOS
+只想看看抽牌结果？在仓库根目录用 Python 3.10+ 运行以下命令。塔罗只用标准库，无需 API Key。命令行返回牌面 JSON，不会启动聊天或生成 AI 解读。
 
 ```bash
-git clone https://github.com/Erfan817/lilith-diviner.git ~/.agents/skills/lilith-diviner
-cd ~/.agents/skills/lilith-diviner
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python scripts/lilith.py doctor
+python scripts/lilith.py doctor --module tarot
+python scripts/lilith.py tarot --spread three
 ```
 
-### Windows PowerShell
+日常抽牌使用系统随机源。要复现实验，可以额外指定 `--seed 42`，并与[固定种子示例](examples/tarot-seeded.json)对照。问题不参与抽样，无需把私人对话传入命令行。
 
-```powershell
-git clone https://github.com/Erfan817/lilith-diviner.git "$HOME/.agents/skills/lilith-diviner"
-Set-Location "$HOME/.agents/skills/lilith-diviner"
-python -m venv .venv
-$env:PYTHONUTF8 = "1"
-$env:PYTHONIOENCODING = "utf-8"
-.venv/Scripts/python.exe -m pip install -r requirements.txt
-.venv/Scripts/python.exe scripts/lilith.py doctor
-```
+### 现有 Skill 的能力与边界
 
-如果 `python` 不可用，再尝试 `py -3 -m venv .venv`。不要用没有输出的 `python3` 应用商店占位别名判断 Python 不存在。
+| 模块 | 现在能做什么 |
+|---|---|
+| [塔罗](references/tarot/cards.md) | 78 张 RWS 牌、[六种牌阵](references/tarot/spreads.md)、正逆位、均匀无放回抽样。提供牌义，不附整套牌图。 |
+| [八字](references/bazi/workflow.md) | 四柱、交节、时区与夏令时、起运、大运和流年。未知时刻保留候选，不补造出生时间。 |
+| [西方占星](references/astrology/coverage.md) | 热带黄道十天体、四轴、主要相位、整宫与等宫；生时未知时提供当日范围。 |
+| [紫微斗数](references/ziwei/workflow.md)与[奇门遁甲](references/qimen/workflow.md) | 解读用户提供的可信外部盘，暂不自动排盘。 |
+| [本地报告](docs/reporting.md) | 导出塔罗和已知生时基础星盘的自包含 HTML/SVG 报告。 |
 
-也可以安装到 Claude Code、Cursor 或 Hermes 使用的技能目录。宿主的发现路径、工具名称和审批规则不同；当前真实多轮流程已验证 Hermes，Claude Code 和 Cursor 仍需要在各自环境中单独验收。
+独立产品首版只聚焦塔罗。已有 Skill 继续保留其他体系的工具和资料。
 
-塔罗只依赖 Python 标准库。八字和占星需要 requirements.txt 中的固定版本依赖。doctor 只检查当前解释器，不会自动安装或修改宿主环境。
+## 隐私与使用边界
 
-## 命令行示例
+本地计算默认离线，不代表 AI 宿主的对话也在本地处理。请先了解宿主的模型服务和日志策略。分享报告默认隐藏原始问题和出生资料，但派生信息仍可能泄露隐私；Windows 文件权限取决于父目录和文件 ACL。请保存到私人目录，分享前预览。
 
-以下命令都使用技能自己的虚拟环境解释器。
+Lilith 用于文化学习、娱乐与自我反思。可核验的是抽牌和计算过程，不是对未来的预测。不要用占卜替代医疗、法律、投资或其他高风险决定。
 
-```bash
-.venv/bin/python scripts/lilith.py tarot --spread three --seed 42
-.venv/bin/python scripts/lilith.py bazi --solar 1990-05-15 --hour 12:00 --sex 男 --as-of 2026-10-08
-.venv/bin/python scripts/lilith.py astrology --datetime 2000-01-01T20:00:00 --timezone Asia/Shanghai --lat 39.9 --lon 116.4 --houses whole-sign
-```
+## 参与开发
 
-Windows PowerShell 把 .venv/bin/python 替换为 .venv/Scripts/python.exe 即可。
+- [Skill 安装、命令行与开发验收](docs/skill-guide.md) · [对话与工具协议](SKILL.md) · [人格边界](references/common/persona.md)
+- [来源与验证规范](docs/validation-spec.md) · [八字资料审计](docs/bazi-reference-audit.md) · [模型行为评测](evals/README.md)
+- 欢迎提交可复现的问题、跨宿主测试和来源修订。请用合成数据，不要提交真实生日、私人对话、密钥或个人报告。喜欢这个方向，欢迎给仓库点个 Star。
 
-报告在 POSIX 系统使用 0600 权限；Windows 的隐私取决于父目录和文件 ACL，不由 Python 的数字 mode 保证。请选择仅本人可访问的目录，并在分享前预览。
-
-### 隐私输入
-
-塔罗通常不需要把问题传给程序。如果必须传入，使用宿主的文件工具写入私密 UTF-8 临时文件，再调用 --question-file；不要把用户原问题拼进 shell 字符串。默认 JSON 不回显原问题，--echo-question 只有在用户明确同意时才使用。会话日志和临时文件仍可能留痕，不能承诺绝对零留痕。
-
-### 导出本地报告
-
-```bash
-mkdir -p private
-.venv/bin/python scripts/lilith.py report --input examples/tarot-seeded.json --output private/tarot.html
-```
-
-分享前请打开报告预览。即使隐藏了原始生日和地点，派生星盘仍可能反推出部分个人信息；--private 会把完整原始 JSON 放入报告，只适合私下保存。
-
-## 验证与工程状态
-
-- GitHub Actions 覆盖 Ubuntu 和 Windows，以及 Python 3.10、3.12、3.13。
-- 回归测试覆盖日期边界、时区/DST、输入校验、报告注入、路径安全和来源契约。
-- scripts/validate.py 检查 Skill 元数据、参考目录、来源清单和统计文件。
-- scripts/check_evals.py 检查评测数据完整性；它不冒充模型质量或占卜准确率测试。
-- 真实 Hermes 多轮记录验证了自然语言发现、资料追问、未知时刻降级、修正后重算和分享报告流程；解读质量仍在持续评估。
-
-开发验收：
-
-```bash
-python -m pip install -r requirements-dev.txt
-python -m pytest tests scripts/vendor/bazi/test_pai_pan.py -q
-python scripts/validate.py
-python scripts/update_stats.py --check
-python scripts/check_evals.py
-```
-
-
-## 资料与边界
-
-参考资料按“作品存在、实际读到的范围、可支持的事实主张”分开记录。来源清单中包含正文已读、部分阅读、仅元数据、阻断和失败等状态；书目数量不等于全部正文已读，也不等于独立预测证据。
-
-本项目适合文化学习、娱乐和自我反思。它不用于医疗诊断、法律意见、投资建议、录取判断、死亡预测或其他高风险决定。现实事实、专业意见和用户自己的选择优先于任何象征解释。
-
-## 参与项目
-
-如果你喜欢这个项目，欢迎点个 Star🌟！
-
-欢迎提交能复现的问题、跨宿主测试结果、参考来源修订和更清晰的中文表达。请不要提交真实出生资料、私人对话、密钥或个人报告。
-
-代码和原创整理采用 MIT；第三方组件、参考资料和封面素材的权利与署名要求见 NOTICE.md 和 LICENSES/。
-
-## 相关文档
-
-- Skill 入口与对话协议：SKILL.md
-- 报告说明：docs/reporting.md
-- 来源与验证规范：docs/validation-spec.md
-- 八字口径与来源审计：docs/bazi-reference-audit.md
-- 真实宿主流程记录：evals/results/host-v0.2.1/summary.json
-- 合成示例：examples/README.md
+代码和原创整理采用 [MIT](LICENSE)。第三方组件、资料与封面另有权利及署名要求，见 [NOTICE.md](NOTICE.md) 和 [LICENSES/](LICENSES/)。
